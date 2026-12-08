@@ -846,7 +846,7 @@ body { overflow-x: clip; }
       <tr><td>Maximum</td><td class="num">131072</td><td class="num">66560 samples</td><td>Hoogste precisie, veel CPU en latentie</td></tr>
     </tbody>
   </table>
-  <p class="small muted">Bij 88,2/96 kHz verdubbelen de lengtes en latenties, bij 176,4/192 kHz verviervoudigen ze. De
+  <p class="small muted">Bij 88,2/96 kHz verdubbelen de FIR-lengtes, bij 176,4/192 kHz verviervoudigen ze; de latentie is steeds de helft van de lengte plus 1024 samples. De
   latenties zijn gelijk aan die van de bekende professionele lineair-fase EQ's, zodat je ze in een sessie zonder
   verschuiving kunt uitwisselen.</p>
 
@@ -1146,7 +1146,7 @@ body { overflow-x: clip; }
       <tr><td><b>Transient</b></td><td>Transient/Sustain, T/S Sensitivity, T/S Decay</td></tr>
       <tr><td><b>Saturatie</b></td><td>Saturation, Drive, Saturation Mix, Saturation Even/Odd, Saturation Curve</td></tr>
       <tr><td><b>Toonhoogte</b></td><td>Follow, Follow Harmonic, Harmonic Series</td></tr>
-      <tr><td><b>Trigger</b> (bèta)</td><td>Trigger Filter, Trigger Low, Trigger High, Trigger Audition (nog zonder werking)</td></tr>
+      <tr><td><b>Trigger</b></td><td>Trigger Filter (Band/Free), Trigger Low, Trigger High, Trigger Audition</td></tr>
     </tbody>
   </table>
   <h2>Globaal</h2>
@@ -1170,7 +1170,6 @@ body { overflow-x: clip; }
   <table>
     <thead><tr><th style="width:45mm">Onderwerp</th><th>Stand van zaken</th></tr></thead>
     <tbody>
-      <tr><td>Vrij triggerfilter en audition</td><td>De parameters bestaan, maar hebben nog geen werking en geen bediening.</td></tr>
       <tr><td>Platforms</td><td>Windows 64-bit en macOS 11+ (VST3, CLAP, AU en Standalone). AAX volgt later.</td></tr>
       <tr><td>Installer</td><td>Mogelijk installeer je deze bèta nog handmatig (zie de Installatiehandleiding).</td></tr>
       <tr><td>Spectrale banden</td><td>Altijd minimum-fase, ook in Linear Phase. Ver van het middelpunt van een band kan de weging iets afwijken.</td></tr>
@@ -1370,7 +1369,7 @@ body { overflow-x: clip; }
     <thead><tr><th style="width:52mm">Probleem</th><th>Oplossing</th></tr></thead>
     <tbody>
       <tr><td>SQ-4 verschijnt niet in de DAW</td><td>Controleer of de map <b>SQ-4.vst3</b> in de VST3-map staat. Laat de DAW opnieuw scannen. Kijk of de DAW de plugin heeft "geblokkeerd" of "uitgeschakeld" en zet hem weer aan.</td></tr>
-      <tr><td>Melding "kan niet laden"</td><td>Heb je de zip gebruikt? Hef de blokkering op (stap 1 handmatig) en kopieer opnieuw. Installeer de nieuwste Microsoft Visual C++ Redistributable (x64). Meld het daarna als bug, met de exacte foutmelding.</td></tr>
+      <tr><td>Melding "kan niet laden"</td><td>Heb je de zip gebruikt? Hef de blokkering op (stap 1 handmatig) en kopieer opnieuw. Meld het daarna als bug, met de exacte foutmelding.</td></tr>
       <tr><td>Geen geluid</td><td>Kijk of de aan/uit-knop rechtsboven aan staat, of Monitor op ST staat en Delta uit is, en of Mix niet op 0 % staat.</td></tr>
       <tr><td>Geluid loopt achter</td><td>Je gebruikt Linear Phase of lookahead. Gebruik Zero Latency tijdens opnemen; zorg dat de latentiecompensatie van je DAW aan staat.</td></tr>
       <tr><td>Hoog CPU-gebruik</td><td>Verlaag de Linear-resolutie, zet oversampling lager of zet de analyzer uit.</td></tr>
@@ -1557,8 +1556,7 @@ body { overflow-x: clip; }
   <table>
     <thead><tr><th style="width:46mm">Wat</th><th>Hoe het zit</th></tr></thead>
     <tbody>
-      <tr><td>Vrij triggerfilter en audition</td><td>Komt nog. De knoppen staan al in de automatiseringslijst, maar doen nog niets.</td></tr>
-      <tr><td>Alleen Windows</td><td>Mac, Pro Tools (AAX) en CLAP komen later.</td></tr>
+      <tr><td>Pro Tools (AAX)</td><td>Komt na de 1.0. Windows en Mac (VST3, CLAP, AU en de losse app) zijn er al; de Mac-versie is nog niet op een echte Mac getest.</td></tr>
       <tr><td>Waarschuwing bij installeren</td><td>Windows (SmartScreen) waarschuwt omdat de installer nog niet ondertekend is. Klik <i>Meer informatie</i> › <i>Toch uitvoeren</i>.</td></tr>
       <tr><td>Klank wordt nog bijgeschaafd</td><td>Een paar vormen en de dynamiek stel ik nog verder af; kleine klankverschillen tussen testversies zijn normaal.</td></tr>
       <tr><td>Spectrale banden</td><td>Altijd minimum-fase, ook in Linear Phase.</td></tr>
@@ -1642,7 +1640,7 @@ body { overflow-x: clip; }
           <tr><td>Mixed Phase</td><td class="num">als Linear</td></tr>
           <tr><td>+ Lookahead</td><td class="num">+ 0 – 20 ms</td></tr>
         </tbody></table>
-        <p class="small muted" style="margin-top:-1mm">Linear-latenties verdubbelen bij 88,2/96 kHz. Mixed-split instelbaar 100 Hz – 5 kHz.</p>
+        <p class="small muted" style="margin-top:-1mm">Linear bij 88,2/96 kHz: FIR-lengte x2, latentie = lengte/2 + 1024. Mixed-split instelbaar 100 Hz – 5 kHz.</p>
         <div class="sec">Uitgang en meting</div>
         <table class="plain"><tbody>
           <tr><td>Output</td><td>±24 dB</td></tr>
