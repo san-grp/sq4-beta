@@ -1,3 +1,3 @@
-# Auris testversie
+# Auris
 
-Testpagina van Soulmix Studio: https://san-grp.github.io/auris/
+Website van Auris (Soulmix Studio): https://san-grp.github.io/auris/
